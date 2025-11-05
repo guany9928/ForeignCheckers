@@ -19,29 +19,31 @@ import javax.swing.UIManager;
 
 
 
-
 /**
- * Ö÷½çÃæ,Ö÷Òª¼àÌı°´Å¥
+ * ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½,ï¿½ï¿½Òªï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Å¥
  */
 public class MainFrame extends JFrame implements ActionListener{ 
 
 	private static final long serialVersionUID = 1L;
 	private JMenuBar mainMenu = new JMenuBar();
-	private JMenu gameMenu = new JMenu("½øÈëÓÎÏ·");
-	private JMenu levelMenu = new JMenu("ÓÎÏ·µÈ¼¶");
-	private JMenu soundMenu = new JMenu("ÓÎÏ·ÒôĞ§");
-	private JMenu changeBgMenu = new JMenu("ÆåÅÌ±³¾°");
-	private JMenuItem itemStart = new JMenuItem("ÓÎÏ·¿ªÊ¼");
-	private JMenuItem itemRegular = new JMenuItem("ÓÎÏ·¹æÔò");
-	private JMenuItem itemEasy = new JMenuItem("¼òµ¥");
-	private JMenuItem itemNormal = new JMenuItem("Ò»°ã");
-	private JMenuItem itemHard = new JMenuItem("À§ÄÑ");
-	private JMenuItem itemSoundOn = new JMenuItem("¿ªÆô");
-	private JMenuItem itemSoundOff = new JMenuItem("¹Ø±Õ");
-	private JMenuItem itemChangeBg = new JMenuItem("¸ü»»ÆåÅÌ±³¾°");
+	private JMenu gameMenu = new JMenu("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï·");
+	private JMenu levelMenu = new JMenu("ï¿½ï¿½Ï·ï¿½È¼ï¿½");
+	private JMenu soundMenu = new JMenu("ï¿½ï¿½Ï·ï¿½ï¿½Ğ§");
+	private JMenu changeBgMenu = new JMenu("ï¿½ï¿½ï¿½Ì±ï¿½ï¿½ï¿½");
+	private JMenuItem itemStart = new JMenuItem("ï¿½ï¿½Ï·ï¿½ï¿½Ê¼");
+	private JMenuItem itemRegular = new JMenuItem("ï¿½ï¿½Ï·ï¿½ï¿½ï¿½ï¿½");
+	private JMenuItem itemEasy = new JMenuItem("ï¿½ï¿½");
+	private JMenuItem itemNormal = new JMenuItem("Ò»ï¿½ï¿½");
+	private JMenuItem itemHard = new JMenuItem("ï¿½ï¿½ï¿½ï¿½");
+	private JMenuItem itemSoundOn = new JMenuItem("ï¿½ï¿½ï¿½ï¿½");
+	private JMenuItem itemSoundOff = new JMenuItem("ï¿½Ø±ï¿½");
+	private JMenuItem itemChangeBg = new JMenuItem("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ì±ï¿½ï¿½ï¿½");
 	private ImageIcon selectedIcon;
-	ChessBoard chessBoard;
-	Robot robot;
+	
+	private ChessBoard chessBoard;
+	private Robot robot;
+	private GameSelectionPanel selectionPanel;
+	private BreakoutGame breakoutGame;
 	
 	public static void main(String[] args){
 		try {
@@ -57,7 +59,7 @@ public class MainFrame extends JFrame implements ActionListener{
 		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.pack();
 		this.setBounds(450,170,486,530);
-		this.setTitle("Î÷ÑóÌøÆå");
+		this.setTitle("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
 		init();
 	}
 
@@ -67,8 +69,13 @@ public class MainFrame extends JFrame implements ActionListener{
 		robot = new Robot();
 		chessBoard = new ChessBoard(robot);
 		
+		// åˆ›å»ºæ¸¸æˆé€‰æ‹©é¢æ¿
+		selectionPanel = new GameSelectionPanel(this);
+		
 		Container container = this.getContentPane();
 		container.setLayout(new BorderLayout());
+		
+		// è®¾ç½®èœå•
 		gameMenu.setFont(new Font("Dialog", 0, 13));
 		levelMenu.setFont(new Font("Dialog", 0, 13));
 		soundMenu.setFont(new Font("Dialog", 0, 13));
@@ -82,7 +89,8 @@ public class MainFrame extends JFrame implements ActionListener{
 		itemSoundOn.setIcon(selectedIcon);
 		itemSoundOff.setFont(new Font("Dialog", 0, 12));
 		itemChangeBg.setFont(new Font("Dialog", 0, 12));
-		//×éºÏ²Ëµ¥À¸
+		
+		// Add menu items
 		gameMenu.add(itemStart);
 		gameMenu.add(itemRegular);
 		levelMenu.add(itemEasy);
@@ -96,17 +104,12 @@ public class MainFrame extends JFrame implements ActionListener{
 		mainMenu.add(soundMenu);
 		mainMenu.add(changeBgMenu);
 		
-//		mainMenu.setBounds(0, 0, 480, 40);
 		this.setJMenuBar(mainMenu);
-//		this.add(mainMenu);
-//		chessBoard.setLocation(0,35);
-//		chessBoard.setBounds(0,40,480,480);
-//		container.add(chessBoard);
-//		chessBoard.setBounds(0,20,480,500);
-//		chessBoard.setVisible(false);
-		this.add(chessBoard);
 		
-		//Ìí¼ÓÊÂ¼ş¼àÌı
+		// åˆå§‹æ˜¾ç¤ºæ¸¸æˆé€‰æ‹©é¢æ¿
+		container.add(selectionPanel, BorderLayout.CENTER);
+		
+		//ï¿½ï¿½ï¿½ï¿½ï¿½Â¼ï¿½ï¿½ï¿½ï¿½ï¿½
 		itemStart.addActionListener(this);
 		itemRegular.addActionListener(this);
 		itemEasy.addActionListener(this);
@@ -116,8 +119,8 @@ public class MainFrame extends JFrame implements ActionListener{
 		itemSoundOff.addActionListener(this);
 		itemChangeBg.addActionListener(this);
 
-    	setVisible(true);
-    	setResizable(false);
+     	setVisible(true);
+     	setResizable(false);
 	}
 	
 	
@@ -130,12 +133,12 @@ public class MainFrame extends JFrame implements ActionListener{
 			chessBoard.setVisible(true);
 			chessBoard.repaint();
 		}else if (object == itemRegular) {
-			String regular = "¾ßÌå¹æÔò\n1£©Ë«·½ÂÖÁ÷ĞĞ×ß¡£¡°Î´³ÉÍõ¡±µÄÆå×ÓÖ»ÄÜÏò×óÉÏ½Ç»òÓÒÉÏ½ÇÇÒÎŞÈËÕ¼¾İµÄ¸ñ×ÓĞ±×ßÒ»¸ñ¡£\n2£©³Ô×ÓÊ±£¬µĞ·½µÄÆå×Ó±ØĞëÊÇ"
-					+ "ÔÚ¼º·½Æå×ÓµÄ×óÉÏ½Ç»òÓÒÉÏ½ÇµÄ¸ñ×Ó£¬¶øÇÒ¸ÃµĞ·½Æå×ÓµÄ\n    ¶ÔÓ¦µÄ×óÉÏ½Ç»òÓÒÉÏ½Ç±ØĞëÃ»ÓĞÆå×Ó¡£\n3£©µ±Æå×Óµ½ÁËµ×Ïß£¬Ëü¾Í¿ÉÒÔ¡°³ÉÍõ¡±"
-					+ "£¬¿ÉÒÔÏòºóÒÆ¶¯¡£\n4£©ÈôÒ»¸öÆå×Ó¿ÉÒÔ³ÔÆå£¬Ëü±ØĞë³Ô¡£Æå×Ó¿ÉÒÔÁ¬³Ô¡£¼´ÊÇËµ£¬ÈôÒ»Ö»Æå×Ó³Ô¹ıµĞ·½µÄÆå\n    ×Óºó£¬ÈôËüĞÂµÄÎ»ÖÃÒà¿ÉÒÔ"
-					+ "³ÔµĞ·½µÄÁíÒ»Ğ©µĞ·½Æå×Ó£¬Ëü±ØĞëÔÙ³Ô£¬Ö±µ½ÎŞ·¨ÔÙ³ÔÎªÖ¹¡£\n5£©ÈôÒ»¸öÍæ¼ÒÃ»·¨ĞĞ×ß»òËùÓĞÆå×Ó¾ù±»³ÔÈ¥±ãËãÊä¡£\n6£©´ËÓÎÏ·ÎªÈË»ú¶ÔÕ½£¬"
-					+ "ÓÎÏ·Íæ¼ÒÎª°××Ó¡£";
-			JOptionPane.showMessageDialog(null,regular,"ÓÎÏ·¹æÔò",JOptionPane.INFORMATION_MESSAGE); 
+			String regular = "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½\n1ï¿½ï¿½Ë«ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß¡ï¿½ï¿½ï¿½Î´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï½Ç»ï¿½ï¿½ï¿½ï¿½Ï½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Õ¼ï¿½İµÄ¸ï¿½ï¿½ï¿½Ğ±ï¿½ï¿½Ò»ï¿½ï¿½\n2ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½Ğ·ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó±ï¿½ï¿½ï¿½ï¿½ï¿½"
+					+ "ï¿½Ú¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½ï¿½ï¿½Ï½Ç»ï¿½ï¿½ï¿½ï¿½Ï½ÇµÄ¸ï¿½ï¿½Ó£ï¿½ï¿½ï¿½ï¿½Ò¸ÃµĞ·ï¿½ï¿½ï¿½ï¿½Óµï¿½\n    ï¿½ï¿½Ó¦ï¿½ï¿½ï¿½ï¿½ï¿½Ï½Ç»ï¿½ï¿½ï¿½ï¿½Ï½Ç±ï¿½ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½ï¿½Ó¡ï¿½\n3ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Óµï¿½ï¿½Ëµï¿½ï¿½ß£ï¿½ï¿½ï¿½ï¿½Í¿ï¿½ï¿½Ô¡ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½"
+					+ "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ¶ï¿½ï¿½ï¿½\n4ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½Ó¿ï¿½ï¿½Ô³ï¿½ï¿½å£¬ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô¡ï¿½ï¿½ï¿½ï¿½Ó¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ô¡ï¿½ï¿½ï¿½ï¿½ï¿½Ëµï¿½ï¿½ï¿½ï¿½Ò»Ö»ï¿½ï¿½ï¿½Ó³Ô¹ï¿½ï¿½Ğ·ï¿½ï¿½ï¿½ï¿½ï¿½\n    ï¿½Óºï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Âµï¿½Î»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½"
+					+ "ï¿½ÔµĞ·ï¿½ï¿½ï¿½ï¿½ï¿½Ò»Ğ©ï¿½Ğ·ï¿½ï¿½ï¿½ï¿½Ó£ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ù³Ô£ï¿½Ö±ï¿½ï¿½ï¿½Ş·ï¿½ï¿½Ù³ï¿½ÎªÖ¹ï¿½ï¿½\n5ï¿½ï¿½ï¿½ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½Ã»ï¿½ï¿½ï¿½ï¿½ï¿½ß»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ó¾ï¿½ï¿½ï¿½ï¿½ï¿½È¥ï¿½ï¿½ï¿½ï¿½ï¿½ä¡£\n6ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ï·Îªï¿½Ë»ï¿½ï¿½ï¿½Õ½ï¿½ï¿½"
+					+ "ï¿½ï¿½Ï·ï¿½ï¿½ï¿½Îªï¿½ï¿½ï¿½Ó¡ï¿½";
+			JOptionPane.showMessageDialog(null,regular,"ï¿½ï¿½Ï·ï¿½ï¿½ï¿½ï¿½",JOptionPane.INFORMATION_MESSAGE); 
 		}else if (object == itemEasy) {
 			clearLevelIcon(itemEasy);
 			robot.setLevel(1);
@@ -169,10 +172,26 @@ public class MainFrame extends JFrame implements ActionListener{
 		itemSoundOff.setIcon(null);
 		jMenuItem.setIcon(selectedIcon);
 	}
-	
-	
-	
-	
-	
+
+	// Start Flip Chess game
+	public void startFlipChess() {
+		Container container = this.getContentPane();
+		container.removeAll();
+		container.add(chessBoard, BorderLayout.CENTER);
+		container.revalidate();
+		container.repaint();
+		chessBoard.init();
+		chessBoard.setVisible(true);
+	}
+
+	// Start Breakout game
+	public void startBreakout() {
+		Container container = this.getContentPane();
+		container.removeAll();
+		breakoutGame = new BreakoutGame();
+		container.add(breakoutGame, BorderLayout.CENTER);
+		container.revalidate();
+		container.repaint();
+	}
 
 }
